@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:common="http://cis.zwijsen.nl/services/Common" xmlns:cis="http://cis.zwijsen.nl/services" xmlns:msg="http://cis.zwijsen.nl/services/ServiceManager" targetNamespace="http://cis.zwijsen.nl/services/ServiceManager" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://cis.zwijsen.nl/services" location="Types.xsd"/>
+  <wsdl:import namespace="http://cis.zwijsen.nl/services/Common" location="Common.wsdl"/>
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://cis.zwijsen.nl/services/ServiceManager">
+      <xs:import namespace="http://cis.zwijsen.nl/services"/>
+      <xs:element name="GetServiceInfoRequest">
+        <xs:complexType>
+          <xs:sequence>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetServiceInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ServiceInfo" type="cis:ServiceInfo"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetServiceEventsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ApplicationId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="DateTime" type="xs:dateTime" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetServiceEventsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ServiceEvent" type="cis:ServiceEvent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+			<xs:element name="GetServiceLinksRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ApplicationId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ApplicationCode" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="Code" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="HostName" type="xs:string" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetServiceLinksResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ServiceLink" type="cis:ServiceLink" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="GetServiceInfoRequest">
+    <wsdl:part name="parameters" element="msg:GetServiceInfoRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoResponse">
+    <wsdl:part name="parameters" element="msg:GetServiceInfoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetServiceEventsRequest">
+    <wsdl:part name="parameters" element="msg:GetServiceEventsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetServiceEventsResponse">
+    <wsdl:part name="parameters" element="msg:GetServiceEventsResponse"/>
+  </wsdl:message>
+	<wsdl:message name="GetServiceLinksRequest">
+		<wsdl:part name="parameters" element="msg:GetServiceLinksRequest"/>
+	</wsdl:message>
+	<wsdl:message name="GetServiceLinksResponse">
+		<wsdl:part name="parameters" element="msg:GetServiceLinksResponse"/>
+	</wsdl:message>
+	<wsdl:portType name="ServiceManager">
+    <wsdl:operation name="GetServiceInfo">
+      <wsdl:input message="msg:GetServiceInfoRequest"/>
+      <wsdl:output message="msg:GetServiceInfoResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceEvents">
+      <wsdl:input message="msg:GetServiceEventsRequest"/>
+      <wsdl:output message="msg:GetServiceEventsResponse"/>
+    </wsdl:operation>
+		<wsdl:operation name="GetServiceLinks">
+			<wsdl:input message="msg:GetServiceLinksRequest"/>
+			<wsdl:output message="msg:GetServiceLinksResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+  <wsdl:binding name="ServiceManagerBinding" type="msg:ServiceManager">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetServiceInfo">
+      <soap:operation soapAction="GetServiceInfo"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceEvents">
+      <soap:operation soapAction="GetServiceEvents"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+		<wsdl:operation name="GetServiceLinks">
+			<soap:operation soapAction="GetServiceLinks"/>
+			<wsdl:input>
+				<soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="Fault">
+				<soap:fault use="literal" name="Fault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+  <wsdl:service name="ServiceManager">
+    <wsdl:port name="ServiceManager" binding="msg:ServiceManagerBinding">
+      <soap:address location="https://cis.stag.zwijsen.nl/services/ServiceManager.svc"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

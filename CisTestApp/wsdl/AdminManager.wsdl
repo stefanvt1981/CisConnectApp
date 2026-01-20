@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:common="http://cis.zwijsen.nl/services/Common" xmlns:cis="http://cis.zwijsen.nl/services" xmlns:msg="http://cis.zwijsen.nl/services/AdminManager" targetNamespace="http://cis.zwijsen.nl/services/AdminManager" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://cis.zwijsen.nl/services" location="Types.xsd"/>
+  <wsdl:import namespace="http://cis.zwijsen.nl/services" location="AdminTypes.xsd"/>
+  <wsdl:import namespace="http://cis.zwijsen.nl/services/Common" location="Common.wsdl"/>
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://cis.zwijsen.nl/services/AdminManager">
+      <xs:import namespace="http://cis.zwijsen.nl/services"/>
+      <xs:element name="AdminGetCountriesRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminCountry" type="cis:AdminCountry"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetCountriesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminCountry" type="cis:AdminCountry" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutCountryRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminCountry" type="cis:AdminCountry"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutCountryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="CountryId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetRoleTypesRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RoleTypeId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="RoleTypeCode" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetRoleTypesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RoleType" type="cis:RoleType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetLicenseTypesRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminLicenseType" type="cis:AdminLicenseType"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetLicenseTypesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminLicenseType" type="cis:AdminLicenseType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetLicensesRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SchoolId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="UserId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="LicenseId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="ModuleId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetLicensesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminLicense" type="cis:AdminLicense" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutLicenseRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminLicense" type="cis:AdminLicense"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutLicenseResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="LicenseId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetSchoolsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminSchool" type="cis:AdminSchool"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ResponseStart" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="ResponseLimit" type="xs:int" minOccurs="0" default="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetSchoolsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminSchool" type="cis:AdminSchool" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutSchoolRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminSchool" type="cis:AdminSchool"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutSchoolResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SchoolId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetGroupsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="GroupId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="GroupType" type="cis:GroupType" minOccurs="0" default="All"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="StudentStatus" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetGroupsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminGroup" type="cis:AdminGroup" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutGroupRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminGroup" type="cis:AdminGroup" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutGroupResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminGroup" type="cis:AdminGroup" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetMembersRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="MemberId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="BpMemberId" type="xs:long" minOccurs="0" default="0"/>
+            <xs:element name="LoginName" type="xs:string" minOccurs="0"/>
+            <xs:element name="EMailAddress" type="xs:string" minOccurs="0"/>
+            <xs:element name="Country" type="xs:string" minOccurs="0"/>
+            <xs:element name="MemberType" type="cis:MemberType" minOccurs="0"/>
+            <xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetMembersResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminMember" type="cis:AdminMember" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetStudentsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="GroupId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="MemberId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="ParentMemberId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="RoleTypeId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ResponseStart" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="ResponseLimit" type="xs:int" minOccurs="0" default="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetStudentsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminStudent" type="cis:AdminStudent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutStudentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminStudent" type="cis:AdminStudent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutStudentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminStudent" type="cis:AdminStudent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetTeachersRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="GroupId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="MemberId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="RoleTypeId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="CurrentYearGroups" type="xs:boolean" default="false"/>
+            <xs:element name="ChangedYearGroups" type="xs:boolean" default="false"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetTeachersResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminTeacher" type="cis:AdminTeacher" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutTeacherRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminTeacher" type="cis:AdminTeacher" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutTeacherResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminTeacher" type="cis:AdminTeacher" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetSuppliersRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SupplierId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="SchoolId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetSuppliersResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminSupplier" type="cis:AdminSupplier" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutSupplierRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminSupplier" type="cis:AdminSupplier"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutSupplierResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SupplierId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetOrdersRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SupplierId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="SchoolId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="OrderId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="OrderNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="MinLicenseSubscribeDate" type="xs:date" minOccurs="0" default="0001-01-01"/>
+            <xs:element name="MaxLicenseSubscribeDate" type="xs:date" minOccurs="0" default="9999-12-31"/>
+            <xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ResponseStart" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="ResponseLimit" type="xs:int" minOccurs="0" default="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetOrdersResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminOrder" type="cis:AdminOrder" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutOrderRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminOrder" type="cis:AdminOrder"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutOrderResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminOrder" type="cis:AdminOrder"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetNetworkAddressesRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="NetworkAddressId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="LocationSchoolId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="NetworkAddress" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetNetworkAddressesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminNetworkAddress" type="cis:AdminNetworkAddress" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutNetworkAddressRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminNetworkAddress" type="cis:AdminNetworkAddress"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutNetworkAddressResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminNetworkAddress" type="cis:AdminNetworkAddress"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetParentsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="MemberId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="EMailAddress" type="xs:string" minOccurs="0"/>
+            <xs:element name="StudentMemberId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="RoleTypeId" type="xs:int" minOccurs="0" default="0"/>
+            <xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetParentsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminParent" type="cis:AdminParent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutParentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminParent" type="cis:AdminParent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminPutParentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AdminParent" type="cis:AdminParent" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+			<xs:element name="AdminGetAssignmentDatesRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MemberId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="LicenseId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="Status" type="cis:AdminStatus" minOccurs="0"/>
+						<xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AdminGetAssignmentDatesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="AdminAssignmentDates" type="cis:AdminAssignmentDates" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AdminPutAssignmentDatesRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="AdminAssignmentDates" type="cis:AdminAssignmentDates" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AdminPutAssignmentDatesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="AdminAssignmentDates" type="cis:AdminAssignmentDates" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="AdminGetCountriesRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetCountriesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetCountriesResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetCountriesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutCountryRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutCountryRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutCountryResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutCountryResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetRoleTypesRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetRoleTypesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetRoleTypesResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetRoleTypesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetLicenseTypesRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetLicenseTypesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetLicenseTypesResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetLicenseTypesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetLicensesRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetLicensesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetLicensesResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetLicensesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutLicenseRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutLicenseRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutLicenseResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutLicenseResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetSchoolsRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetSchoolsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetSchoolsResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetSchoolsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutSchoolRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutSchoolRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutSchoolResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutSchoolResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetGroupsRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetGroupsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetGroupsResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetGroupsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutGroupRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutGroupRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutGroupResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutGroupResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetMembersRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetMembersRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetMembersResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetMembersResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetStudentsRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetStudentsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetStudentsResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetStudentsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutStudentRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutStudentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutStudentResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutStudentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetTeachersRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetTeachersRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetTeachersResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetTeachersResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutTeacherRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutTeacherRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutTeacherResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutTeacherResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetSuppliersRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetSuppliersRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetSuppliersResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetSuppliersResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutSupplierRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutSupplierRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutSupplierResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutSupplierResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetOrdersRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetOrdersRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetOrdersResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetOrdersResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutOrderRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutOrderRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutOrderResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutOrderResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetNetworkAddressesRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetNetworkAddressesRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetNetworkAddressesResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetNetworkAddressesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutNetworkAddressRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutNetworkAddressRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutNetworkAddressResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutNetworkAddressResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetParentsRequest">
+    <wsdl:part name="parameters" element="msg:AdminGetParentsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetParentsResponse">
+    <wsdl:part name="parameters" element="msg:AdminGetParentsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutParentRequest">
+    <wsdl:part name="parameters" element="msg:AdminPutParentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminPutParentResponse">
+    <wsdl:part name="parameters" element="msg:AdminPutParentResponse"/>
+  </wsdl:message>
+	<wsdl:message name="AdminGetAssignmentDatesRequest">
+		<wsdl:part name="parameters" element="msg:AdminGetAssignmentDatesRequest"/>
+	</wsdl:message>
+	<wsdl:message name="AdminGetAssignmentDatesResponse">
+		<wsdl:part name="parameters" element="msg:AdminGetAssignmentDatesResponse"/>
+	</wsdl:message>
+	<wsdl:message name="AdminPutAssignmentDatesRequest">
+		<wsdl:part name="parameters" element="msg:AdminPutAssignmentDatesRequest"/>
+	</wsdl:message>
+	<wsdl:message name="AdminPutAssignmentDatesResponse">
+		<wsdl:part name="parameters" element="msg:AdminPutAssignmentDatesResponse"/>
+	</wsdl:message>
+	<wsdl:portType name="AdminManager">
+    <wsdl:operation name="AdminGetCountries">
+      <wsdl:input message="msg:AdminGetCountriesRequest"/>
+      <wsdl:output message="msg:AdminGetCountriesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutCountry">
+      <wsdl:input message="msg:AdminPutCountryRequest"/>
+      <wsdl:output message="msg:AdminPutCountryResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetRoleTypes">
+      <wsdl:input message="msg:AdminGetRoleTypesRequest"/>
+      <wsdl:output message="msg:AdminGetRoleTypesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetLicenseTypes">
+      <wsdl:input message="msg:AdminGetLicenseTypesRequest"/>
+      <wsdl:output message="msg:AdminGetLicenseTypesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetLicenses">
+      <wsdl:input message="msg:AdminGetLicensesRequest"/>
+      <wsdl:output message="msg:AdminGetLicensesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutLicense">
+      <wsdl:input message="msg:AdminPutLicenseRequest"/>
+      <wsdl:output message="msg:AdminPutLicenseResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetSchools">
+      <wsdl:input message="msg:AdminGetSchoolsRequest"/>
+      <wsdl:output message="msg:AdminGetSchoolsResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutSchool">
+      <wsdl:input message="msg:AdminPutSchoolRequest"/>
+      <wsdl:output message="msg:AdminPutSchoolResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetGroups">
+      <wsdl:input message="msg:AdminGetGroupsRequest"/>
+      <wsdl:output message="msg:AdminGetGroupsResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutGroup">
+      <wsdl:input message="msg:AdminPutGroupRequest"/>
+      <wsdl:output message="msg:AdminPutGroupResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetMembers">
+      <wsdl:input message="msg:AdminGetMembersRequest"/>
+      <wsdl:output message="msg:AdminGetMembersResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetStudents">
+      <wsdl:input message="msg:AdminGetStudentsRequest"/>
+      <wsdl:output message="msg:AdminGetStudentsResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutStudent">
+      <wsdl:input message="msg:AdminPutStudentRequest"/>
+      <wsdl:output message="msg:AdminPutStudentResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetTeachers">
+      <wsdl:input message="msg:AdminGetTeachersRequest"/>
+      <wsdl:output message="msg:AdminGetTeachersResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutTeacher">
+      <wsdl:input message="msg:AdminPutTeacherRequest"/>
+      <wsdl:output message="msg:AdminPutTeacherResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetSuppliers">
+      <wsdl:input message="msg:AdminGetSuppliersRequest"/>
+      <wsdl:output message="msg:AdminGetSuppliersResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutSupplier">
+      <wsdl:input message="msg:AdminPutSupplierRequest"/>
+      <wsdl:output message="msg:AdminPutSupplierResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetOrders">
+      <wsdl:input message="msg:AdminGetOrdersRequest"/>
+      <wsdl:output message="msg:AdminGetOrdersResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutOrder">
+      <wsdl:input message="msg:AdminPutOrderRequest"/>
+      <wsdl:output message="msg:AdminPutOrderResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetNetworkAddresses">
+      <wsdl:input message="msg:AdminGetNetworkAddressesRequest"/>
+      <wsdl:output message="msg:AdminGetNetworkAddressesResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutNetworkAddress">
+      <wsdl:input message="msg:AdminPutNetworkAddressRequest"/>
+      <wsdl:output message="msg:AdminPutNetworkAddressResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetParents">
+      <wsdl:input message="msg:AdminGetParentsRequest"/>
+      <wsdl:output message="msg:AdminGetParentsResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutParent">
+      <wsdl:input message="msg:AdminPutParentRequest"/>
+      <wsdl:output message="msg:AdminPutParentResponse"/>
+    </wsdl:operation>
+		<wsdl:operation name="AdminGetAssignmentDates">
+			<wsdl:input message="msg:AdminGetAssignmentDatesRequest"/>
+			<wsdl:output message="msg:AdminGetAssignmentDatesResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="AdminPutAssignmentDates">
+			<wsdl:input message="msg:AdminPutAssignmentDatesRequest"/>
+			<wsdl:output message="msg:AdminPutAssignmentDatesResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+  <wsdl:binding name="AdminManagerBinding" type="msg:AdminManager">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="AdminGetCountries">
+      <soap:operation soapAction="AdminGetCountries"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutCountry">
+      <soap:operation soapAction="AdminPutCountry"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetRoleTypes">
+      <soap:operation soapAction="AdminGetRoleTypes"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetLicenseTypes">
+      <soap:operation soapAction="AdminGetLicenseTypes"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetLicenses">
+      <soap:operation soapAction="AdminGetLicenses"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutLicense">
+      <soap:operation soapAction="AdminPutLicense"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetSchools">
+      <soap:operation soapAction="AdminGetSchools"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutSchool">
+      <soap:operation soapAction="AdminPutSchool"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetGroups">
+      <soap:operation soapAction="AdminGetGroups"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutGroup">
+      <soap:operation soapAction="AdminPutGroup"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetMembers">
+      <soap:operation soapAction="AdminGetMembers"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetStudents">
+      <soap:operation soapAction="AdminGetStudents"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutStudent">
+      <soap:operation soapAction="AdminPutStudent"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetTeachers">
+      <soap:operation soapAction="AdminGetTeachers"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutTeacher">
+      <soap:operation soapAction="AdminPutTeacher"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetSuppliers">
+      <soap:operation soapAction="AdminGetSuppliers"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutSupplier">
+      <soap:operation soapAction="AdminPutSupplier"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetOrders">
+      <soap:operation soapAction="AdminGetOrders"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutOrder">
+      <soap:operation soapAction="AdminPutOrder"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetNetworkAddresses">
+      <soap:operation soapAction="AdminGetNetworkAddresses"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutNetworkAddress">
+      <soap:operation soapAction="AdminPutNetworkAddress"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetParents">
+      <soap:operation soapAction="AdminGetParents"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminPutParent">
+      <soap:operation soapAction="AdminPutParent"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetAssignmentDates">
+      <soap:operation soapAction="AdminGetAssignmentDates"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+		<wsdl:operation name="AdminPutAssignmentDates">
+			<soap:operation soapAction="AdminPutAssignmentDates"/>
+			<wsdl:input>
+				<soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="Fault">
+				<soap:fault use="literal" name="Fault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+  <wsdl:service name="AdminManager">
+    <wsdl:port name="AdminManager" binding="msg:AdminManagerBinding">
+      <soap:address location="https://cis.stag.zwijsen.nl/services/AdminManager.svc"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

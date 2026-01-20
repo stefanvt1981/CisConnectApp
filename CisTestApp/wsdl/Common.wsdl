@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:common="http://cis.zwijsen.nl/services/Common" xmlns:cis="http://cis.zwijsen.nl/services" targetNamespace="http://cis.zwijsen.nl/services/Common" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+	<wsdl:types>
+		<xs:schema targetNamespace="http://cis.zwijsen.nl/services">
+			<xs:include schemaLocation="Types.xsd"/>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="Fault">
+		<wsdl:part name="Fault" element="cis:Fault"/>
+	</wsdl:message>
+	<wsdl:message name="RequestHeaders">
+		<wsdl:part name="headers" element="cis:SessionTicket"/>
+	</wsdl:message>
+	<wsdl:message name="ResponseHeaders">
+		<wsdl:part name="headers" element="cis:ServiceEvents"/>
+	</wsdl:message>
+</wsdl:definitions>

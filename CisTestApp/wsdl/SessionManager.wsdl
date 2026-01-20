@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:common="http://cis.zwijsen.nl/services/Common" xmlns:cis="http://cis.zwijsen.nl/services" xmlns:msg="http://cis.zwijsen.nl/services/SessionManager" targetNamespace="http://cis.zwijsen.nl/services/SessionManager" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://cis.zwijsen.nl/services" location="Types.xsd"/>
+  <wsdl:import namespace="http://cis.zwijsen.nl/services/Common" location="Common.wsdl"/>
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://cis.zwijsen.nl/services/SessionManager">
+      <xs:import namespace="http://cis.zwijsen.nl/services"/>
+      <xs:element name="BeginSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ApplicationCode" type="xs:string"/>
+            <xs:element name="Credentials" type="cis:Credentials"/>
+						<xs:element name="HostName" type="xs:string" minOccurs="0"/>
+						<xs:element name="Relogin" type="xs:boolean" minOccurs="0" default="false"/>
+					</xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BeginSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SessionId" type="xs:int"/>
+            <xs:element name="SessionTicket" type="xs:string"/>
+            <xs:element name="BeginDateTime" type="xs:dateTime"/>
+						<xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+					</xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SetSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Activity" type="xs:string" minOccurs="0"/>
+            <xs:element name="ModulePath" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="RoleTypeCode" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SetSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="LastDateTime" type="xs:dateTime"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Activity" type="xs:string" minOccurs="0"/>
+            <xs:element name="ModulePath" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="EndDateTime" type="xs:dateTime"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BeginHelpdeskSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SchoolId" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BeginHelpdeskSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="HelpdeskSessionTicket" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndHelpdeskSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="HelpdeskSessionTicket" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndHelpdeskSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BeginPluginSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ApplicationCode" type="xs:string"/>
+						<xs:element name="SchoolId" type="xs:int" minOccurs="0" default="0"/>
+					</xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BeginPluginSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="PluginSessionTicket" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndPluginSessionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="PluginSessionTicket" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EndPluginSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetSessionsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SessionId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ApplicationId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="UserId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ModulePath" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="MinDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+            <xs:element name="MaxDateTime" type="xs:dateTime" minOccurs="0" default="9999-12-31T23:59:59.9999999"/>
+            <xs:element name="OrderBy" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetSessionsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Session" type="cis:Session" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+			<xs:element name="GetSessionModulesRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ApplicationId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="UserId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="ModulePath" type="xs:string" minOccurs="0"/>
+						<xs:element name="MinDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+						<xs:element name="MaxDateTime" type="xs:dateTime" minOccurs="0" default="9999-12-31T23:59:59.9999999"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSessionModulesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSessionUsersRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ApplicationId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="UserId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="ModulePath" type="xs:string" minOccurs="0"/>
+						<xs:element name="MinDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+						<xs:element name="MaxDateTime" type="xs:dateTime" minOccurs="0" default="9999-12-31T23:59:59.9999999"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSessionUsersResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="UserId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSessionDatesRequest">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ApplicationId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="UserId" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element name="ModuleId" type="xs:int" minOccurs="0" default="0"/>
+						<xs:element name="ModulePath" type="xs:string" minOccurs="0"/>
+						<xs:element name="MinDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+						<xs:element name="MaxDateTime" type="xs:dateTime" minOccurs="0" default="9999-12-31T23:59:59.9999999"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSessionDatesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MinDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+						<xs:element name="MaxDateTime" type="xs:dateTime" minOccurs="0" default="0001-01-01T00:00:00.0000000"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="BeginSessionRequest">
+    <wsdl:part name="parameters" element="msg:BeginSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="BeginSessionResponse">
+    <wsdl:part name="parameters" element="msg:BeginSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SetSessionRequest">
+    <wsdl:part name="parameters" element="msg:SetSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SetSessionResponse">
+    <wsdl:part name="parameters" element="msg:SetSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="EndSessionRequest">
+    <wsdl:part name="parameters" element="msg:EndSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="EndSessionResponse">
+    <wsdl:part name="parameters" element="msg:EndSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="BeginHelpdeskSessionRequest">
+    <wsdl:part name="parameters" element="msg:BeginHelpdeskSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="BeginHelpdeskSessionResponse">
+    <wsdl:part name="parameters" element="msg:BeginHelpdeskSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="EndHelpdeskSessionRequest">
+    <wsdl:part name="parameters" element="msg:EndHelpdeskSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="EndHelpdeskSessionResponse">
+    <wsdl:part name="parameters" element="msg:EndHelpdeskSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="BeginPluginSessionRequest">
+    <wsdl:part name="parameters" element="msg:BeginPluginSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="BeginPluginSessionResponse">
+    <wsdl:part name="parameters" element="msg:BeginPluginSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="EndPluginSessionRequest">
+    <wsdl:part name="parameters" element="msg:EndPluginSessionRequest"/>
+  </wsdl:message>
+  <wsdl:message name="EndPluginSessionResponse">
+    <wsdl:part name="parameters" element="msg:EndPluginSessionResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetSessionsRequest">
+    <wsdl:part name="parameters" element="msg:GetSessionsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetSessionsResponse">
+    <wsdl:part name="parameters" element="msg:GetSessionsResponse"/>
+  </wsdl:message>
+	<wsdl:message name="GetSessionModulesRequest">
+		<wsdl:part name="parameters" element="msg:GetSessionModulesRequest"/>
+	</wsdl:message>
+	<wsdl:message name="GetSessionModulesResponse">
+		<wsdl:part name="parameters" element="msg:GetSessionModulesResponse"/>
+	</wsdl:message>
+	<wsdl:message name="GetSessionUsersRequest">
+		<wsdl:part name="parameters" element="msg:GetSessionUsersRequest"/>
+	</wsdl:message>
+	<wsdl:message name="GetSessionUsersResponse">
+		<wsdl:part name="parameters" element="msg:GetSessionUsersResponse"/>
+	</wsdl:message>
+	<wsdl:message name="GetSessionDatesRequest">
+		<wsdl:part name="parameters" element="msg:GetSessionDatesRequest"/>
+	</wsdl:message>
+	<wsdl:message name="GetSessionDatesResponse">
+		<wsdl:part name="parameters" element="msg:GetSessionDatesResponse"/>
+	</wsdl:message>
+	<wsdl:portType name="SessionManager">
+    <wsdl:operation name="BeginSession">
+      <wsdl:input message="msg:BeginSessionRequest"/>
+      <wsdl:output message="msg:BeginSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="SetSession">
+      <wsdl:input message="msg:SetSessionRequest"/>
+      <wsdl:output message="msg:SetSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="EndSession">
+      <wsdl:input message="msg:EndSessionRequest"/>
+      <wsdl:output message="msg:EndSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="BeginHelpdeskSession">
+      <wsdl:input message="msg:BeginHelpdeskSessionRequest"/>
+      <wsdl:output message="msg:BeginHelpdeskSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="EndHelpdeskSession">
+      <wsdl:input message="msg:EndHelpdeskSessionRequest"/>
+      <wsdl:output message="msg:EndHelpdeskSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="BeginPluginSession">
+      <wsdl:input message="msg:BeginPluginSessionRequest"/>
+      <wsdl:output message="msg:BeginPluginSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="EndPluginSession">
+      <wsdl:input message="msg:EndPluginSessionRequest"/>
+      <wsdl:output message="msg:EndPluginSessionResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSessions">
+      <wsdl:input message="msg:GetSessionsRequest"/>
+      <wsdl:output message="msg:GetSessionsResponse"/>
+    </wsdl:operation>
+		<wsdl:operation name="GetSessionModules">
+			<wsdl:input message="msg:GetSessionModulesRequest"/>
+			<wsdl:output message="msg:GetSessionModulesResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="GetSessionUsers">
+			<wsdl:input message="msg:GetSessionUsersRequest"/>
+			<wsdl:output message="msg:GetSessionUsersResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="GetSessionDates">
+			<wsdl:input message="msg:GetSessionDatesRequest"/>
+			<wsdl:output message="msg:GetSessionDatesResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+  <wsdl:binding name="SessionManagerBinding" type="msg:SessionManager">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="BeginSession">
+      <soap:operation soapAction="BeginSession"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SetSession">
+      <soap:operation soapAction="SetSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="EndSession">
+      <soap:operation soapAction="EndSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="BeginHelpdeskSession">
+      <soap:operation soapAction="BeginHelpdeskSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="EndHelpdeskSession">
+      <soap:operation soapAction="EndHelpdeskSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="BeginPluginSession">
+      <soap:operation soapAction="BeginPluginSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="EndPluginSession">
+      <soap:operation soapAction="EndPluginSession"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSessions">
+      <soap:operation soapAction="GetSessions"/>
+      <wsdl:input>
+        <soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="Fault">
+        <soap:fault use="literal" name="Fault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+		<wsdl:operation name="GetSessionModules">
+			<soap:operation soapAction="GetSessionModules"/>
+			<wsdl:input>
+				<soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="Fault">
+				<soap:fault use="literal" name="Fault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="GetSessionUsers">
+			<soap:operation soapAction="GetSessionUsers"/>
+			<wsdl:input>
+				<soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="Fault">
+				<soap:fault use="literal" name="Fault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="GetSessionDates">
+			<soap:operation soapAction="GetSessionDates"/>
+			<wsdl:input>
+				<soap:header message="common:RequestHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:header message="common:ResponseHeaders" part="headers" use="literal"/>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="Fault">
+				<soap:fault use="literal" name="Fault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+  <wsdl:service name="SessionManager">
+    <wsdl:port name="SessionManager" binding="msg:SessionManagerBinding">
+      <soap:address location="https://cis.stag.zwijsen.nl/services/SessionManager.svc"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

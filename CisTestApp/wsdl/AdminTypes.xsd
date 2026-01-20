@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:cis="http://cis.zwijsen.nl/services" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://cis.zwijsen.nl/services">
+  <xs:include schemaLocation="Types.xsd"/>
+  <xs:element name="AdminStatus" type="cis:AdminStatus"/>
+  <xs:simpleType name="AdminStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active"/>
+      <xs:enumeration value="Ignore"/>
+      <xs:enumeration value="Deleted"/>
+      <xs:enumeration value="[^A]%"/>
+      <xs:enumeration value="[^I]%"/>
+      <xs:enumeration value="[^D]%"/>
+      <xs:enumeration value="%"/>
+    </xs:restriction>
+  </xs:simpleType>
+	<xs:simpleType name="AdminGroupSource">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="0"/>
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="2"/>
+			<xs:enumeration value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+  <xs:simpleType name="AdminOrderSource">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unspecified"/>
+      <xs:enumeration value="Webshop"/>
+      <xs:enumeration value="Dent"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TrialCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Prohibited"/>
+      <xs:enumeration value="Elective"/>
+      <xs:enumeration value="Forced"/>
+      <xs:enumeration value="%"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AmountCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Prohibited"/>
+      <xs:enumeration value="Elective"/>
+      <xs:enumeration value="Required"/>
+      <xs:enumeration value="%"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AmountType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="Student"/>
+      <xs:enumeration value="Teacher"/>
+      <xs:enumeration value="All"/>
+      <xs:enumeration value="%"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminCountry" type="cis:AdminCountry"/>
+  <xs:complexType name="AdminCountry">
+    <xs:sequence>
+      <xs:element name="CountryId" type="xs:int" minOccurs="0"/>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Code" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+	<xs:complexType name="AdminLicenseType">
+    <xs:sequence>
+      <xs:element name="LicenseTypeId" type="xs:int" minOccurs="0"/>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="LicenseCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="LicenseType" type="cis:LicenseType" minOccurs="0"/>
+      <xs:element name="TrialCode" type="cis:TrialCode" minOccurs="0"/>
+      <xs:element name="AmountCode" type="cis:AmountCode" minOccurs="0"/>
+      <xs:element name="AmountType" type="cis:AmountType" minOccurs="0"/>
+      <xs:element name="IsbnNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="EanNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProductNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="YearGroups" type="xs:string" minOccurs="0"/>
+      <xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="ChangeDateTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="RequiredLicenseType" type="cis:AdminLicenseType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminLicense" type="cis:AdminLicense"/>
+  <xs:complexType name="AdminLicense">
+    <xs:sequence>
+      <xs:element name="LicenseId" type="xs:int" minOccurs="0"/>
+      <xs:element name="SchoolId" type="xs:int" minOccurs="0"/>
+      <xs:element name="UserId" type="xs:int" minOccurs="0"/>
+      <xs:element name="LicenseType" type="cis:AdminLicenseType" minOccurs="0"/>
+      <xs:element name="BeginDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="BlockDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="EndDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="SubscribeDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="AcceptanceDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="AcceptanceName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ApprovalDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="ApprovalName" type="xs:string" minOccurs="0"/>
+			<xs:element name="UnsubscribeDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="ResubscribeDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="ExpireDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="InvoiceDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="LicenseAmount" type="xs:int" minOccurs="0"/>
+			<xs:element name="AssignedAmount" type="xs:int" minOccurs="0"/>
+			<xs:element name="ActivatedAmount" type="xs:int" minOccurs="0"/>
+			<xs:element name="LicenseFailure" type="cis:LicenseFailure" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AdminSchool">
+    <xs:sequence>
+      <xs:element name="SchoolId" type="xs:int" minOccurs="0"/>
+      <xs:element name="BpSchoolId" type="xs:long" minOccurs="0"/>
+			<xs:element name="BpSchoolRef" type="xs:string" minOccurs="0"/>
+      <xs:element name="BpBrinCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="BpSyncDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="BrinCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="AssuNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="DependanceCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="SchoolType" type="xs:string" minOccurs="0"/>
+      <xs:element name="Address" type="cis:Address" minOccurs="0"/>
+      <xs:element name="SchoolKey" type="xs:string" minOccurs="0"/>
+			<xs:element name="SchoolYear" type="xs:string" minOccurs="0"/>
+			<xs:element name="SchoolCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="CreationDateTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="Author" type="xs:string" minOccurs="0"/>
+      <xs:element name="Comments" type="xs:string" minOccurs="0"/>
+      <xs:element name="RelationNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="CustomerIdentity" type="xs:string" minOccurs="0"/>
+      <xs:element name="CustomerIdentitySelector" type="xs:string" minOccurs="0"/>
+      <xs:element name="StudentCount" type="xs:int" minOccurs="0"/>
+      <xs:element name="TeacherCount" type="xs:int" minOccurs="0"/>
+      <xs:element name="LanguageCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Region" type="xs:string" minOccurs="0"/>
+      <xs:element name="InstituteId" type="xs:long" minOccurs="0"/>
+      <xs:element name="Association" type="xs:string" minOccurs="0"/>
+      <xs:element name="AssociationNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="SsSchoolId" type="xs:long" minOccurs="0"/>
+      <xs:element name="SsSchoolDomain" type="xs:string" minOccurs="0"/>
+      <xs:element name="SsSyncDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="WisaSyncDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminNetworkAddress" type="cis:AdminNetworkAddress"/>
+  <xs:complexType name="AdminNetworkAddress">
+    <xs:sequence>
+      <xs:element name="NetworkAddressId" type="xs:int" minOccurs="0"/>
+      <xs:element name="School" type="cis:AdminSchool" minOccurs="0"/>
+      <xs:element name="LocationSchool" type="cis:AdminSchool" minOccurs="0"/>
+      <xs:element name="NetworkAddress" type="xs:string" minOccurs="0"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="DynamicAddress" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="DynamicTicket" type="xs:string" minOccurs="0"/>
+      <xs:element name="MutationDateTime" type="xs:dateTime"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="AdminLoginMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Password"/>
+      <xs:enumeration value="Picture"/>
+      <xs:enumeration value="Pincode"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="AdminUser">
+    <xs:sequence>
+      <xs:element name="UserId" type="xs:int" minOccurs="0"/>
+      <xs:element name="LoginName" type="xs:string" minOccurs="0"/>
+      <xs:element name="LoginPicture" type="xs:string" minOccurs="0"/>
+      <xs:element name="PasswordPicture" type="xs:string" minOccurs="0"/>
+      <xs:element name="LoginPassword" type="xs:string" minOccurs="0"/>
+      <xs:element name="TempPassword" type="xs:string" minOccurs="0"/>
+      <xs:element name="LoginPincode" type="xs:string" minOccurs="0"/>
+      <xs:element name="FirstName" type="xs:string" minOccurs="0"/>
+      <xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="LastName" type="xs:string" minOccurs="0"/>
+      <!-- Removed v8.5.0.1: <xs:element name="Gender" type="cis:Gender" minOccurs="0"/> -->
+      <xs:element name="BirthDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="EMailAddress" type="xs:string" minOccurs="0"/>
+      <!-- Removed v8.5.0.1: <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="Address" type="cis:Address" minOccurs="0"/> -->
+      <xs:element name="KeepMeInformed" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminGroup" type="cis:AdminGroup"/>
+  <xs:complexType name="AdminGroup">
+    <xs:sequence>
+      <xs:element name="GroupId" type="xs:int" minOccurs="0"/>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="GroupPicture" type="xs:string" minOccurs="0"/>
+      <xs:element name="YearGroup" type="xs:string" minOccurs="0"/>
+      <xs:element name="GroupKey" type="xs:string" minOccurs="0"/>
+      <xs:element name="MutationDateTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="StudentLoginMethod" type="cis:AdminLoginMethod" minOccurs="0"/>
+      <xs:element name="GroupType" type="cis:GroupType" minOccurs="0"/>
+      <xs:element name="StudentCount" type="xs:int" minOccurs="0"/>
+      <xs:element name="ImportYearGroups" type="xs:string" minOccurs="0"/>
+      <xs:element name="SourceYearGroups" type="xs:string" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AdminGroupMember">
+    <xs:sequence>
+      <xs:element name="GroupId" type="xs:int"/>
+			<xs:element name="Source" type="cis:AdminGroupSource" minOccurs="0" default="0"/>
+			<xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AdminMemberRole">
+    <xs:sequence>
+      <xs:element name="RoleTypeId" type="xs:int" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminMember" type="cis:AdminMember"/>
+  <xs:complexType name="AdminMember">
+    <xs:sequence>
+      <xs:element name="MemberId" type="xs:int" minOccurs="0"/>
+      <xs:element name="MemberType" type="cis:MemberType" minOccurs="0"/>
+      <xs:element name="BpMemberId" type="xs:long" minOccurs="0"/>
+      <xs:element name="MemberRole" type="cis:AdminMemberRole" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="User" type="cis:AdminUser" minOccurs="0"/>
+      <xs:element name="School" type="cis:AdminSchool" minOccurs="0"/>
+      <xs:element name="GroupMember" type="cis:AdminGroupMember" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminTeacher" type="cis:AdminTeacher"/>
+  <xs:complexType name="AdminTeacher">
+    <xs:sequence>
+      <xs:element name="Member" type="cis:AdminMember"/>
+      <!-- Removed v8.5.0.1: <xs:element name="Comments" type="xs:string" minOccurs="0"/> -->
+      <xs:element name="TeacherKey" type="xs:string" minOccurs="0"/>
+      <xs:element name="EckId" type="xs:string" minOccurs="0"/>
+      <!-- Removed v8.5.0.1: <xs:element name="Initials" type="xs:string" minOccurs="0"/> -->
+      <xs:element name="MutationDateTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="StudentYearGroups" type="xs:string" minOccurs="0"/>
+      <xs:element name="CurrentYearGroups" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminStudent" type="cis:AdminStudent"/>
+  <xs:complexType name="AdminStudent">
+    <xs:sequence>
+      <xs:element name="Member" type="cis:AdminMember"/>
+      <!-- Removed v8.5.0.1: <xs:element name="Ethnicity" type="xs:string" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="CountryId" type="xs:int" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="EntryDate" type="xs:date" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="ExitDate" type="xs:date" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="StudentFactor" type="xs:string" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="EducationNumber" type="xs:string" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="SchoolYear" type="xs:string" minOccurs="0"/> -->
+      <xs:element name="YearGroup" type="xs:string" minOccurs="0"/>
+      <xs:element name="StudentKey" type="xs:string" minOccurs="0"/>
+			<xs:element name="GroupKey" type="xs:string" minOccurs="0"/>
+			<xs:element name="StudentIndex" type="xs:int" minOccurs="0"/>
+      <xs:element name="EckId" type="xs:string" minOccurs="0"/>
+      <!-- Removed v8.5.0.1: <xs:element name="Initials" type="xs:string" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="FatherCountryId" type="xs:int" minOccurs="0"/> -->
+      <!-- Removed v8.5.0.1: <xs:element name="MotherCountryId" type="xs:int" minOccurs="0"/> -->
+      <xs:element name="MutationDateTime" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminParent" type="cis:AdminParent"/>
+  <xs:complexType name="AdminParent">
+    <xs:sequence>
+      <xs:element name="Member" type="cis:AdminMember"/>
+      <xs:element name="ParentStudent" type="cis:AdminParentStudent" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="MutationDateTime" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AdminParentStudent">
+    <xs:sequence>
+      <xs:element name="StudentMemberId" type="xs:int"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminSupplier" type="cis:AdminSupplier"/>
+  <xs:complexType name="AdminSupplier">
+    <xs:sequence>
+      <xs:element name="SupplierId" type="xs:int" minOccurs="0"/>
+      <xs:element name="SchoolId" type="xs:int" minOccurs="0"/>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="EMailAddress" type="xs:string" minOccurs="0"/>
+      <xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminOrder" type="cis:AdminOrder"/>
+  <xs:complexType name="AdminOrder">
+    <xs:sequence>
+      <xs:element name="OrderId" type="xs:int" minOccurs="0"/>
+      <xs:element name="SchoolId" type="xs:int" minOccurs="0"/>
+      <xs:element name="LicenseId" type="xs:int" minOccurs="0"/>
+      <xs:element name="SupplierId" type="xs:int" minOccurs="0"/>
+      <xs:element name="OrderNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="EMailAddress" type="xs:string" minOccurs="0"/>
+      <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+      <xs:element name="FirstName" type="xs:string" minOccurs="0"/>
+      <xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+      <xs:element name="LastName" type="xs:string" minOccurs="0"/>
+			<xs:element name="SupplierEmployee" type="xs:string" minOccurs="0"/>
+			<xs:element name="WarnDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="VoucherCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Discount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="Price" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="AssociationLicense" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="Source" type="cis:AdminOrderSource" minOccurs="0" default="Unspecified"/>
+      <xs:element name="License" type="cis:AdminLicense" minOccurs="0"/>
+			<xs:element name="Organization" type="xs:string" minOccurs="0"/>
+			<xs:element name="Department" type="xs:string" minOccurs="0"/>
+			<xs:element name="Address" type="cis:Address" minOccurs="0"/>
+			<xs:element name="Reference" type="xs:string" minOccurs="0"/>
+			<xs:element name="Status" type="cis:AdminStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+	<xs:element name="AdminAssignmentDates" type="cis:AdminAssignmentDates"/>
+	<xs:complexType name="AdminAssignmentDates">
+		<xs:sequence>
+			<xs:element name="AssignmentDatesId" type="xs:int" minOccurs="0"/>
+			<xs:element name="MemberId" type="xs:int" minOccurs="0"/>
+			<xs:element name="ModuleId" type="xs:int" minOccurs="0"/>
+			<xs:element name="LicenseId" type="xs:int" minOccurs="0"/>
+			<xs:element name="AttachDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="DetachDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="ActivateDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="BeginDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="EndDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="ExpireDate" type="xs:date" minOccurs="0"/>
+			<xs:element name="MailDate" type="xs:date" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="JobSchedule" type="cis:JobSchedule"/>
+  <xs:complexType name="JobSchedule">
+    <xs:sequence>
+      <xs:element name="JobName" type="xs:string"/>
+			<xs:element name="ConfigAction" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigTitle" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigDateTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigWeekDay" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigInterval" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigMaxEndDateTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConfigMaxDuration" type="xs:string" minOccurs="0"/>
+			<xs:element name="StartDateTime" type="xs:dateTime" minOccurs="0"/>
+			<xs:element name="NextDateTime" type="xs:dateTime" minOccurs="0"/>
+			<xs:element name="MaxEndDateTime" type="xs:dateTime" minOccurs="0"/>
+			<xs:element name="MaxDuration" type="xs:duration" minOccurs="0"/>
+			<xs:element name="Query" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
